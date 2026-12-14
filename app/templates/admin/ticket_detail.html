@@ -1,0 +1,36 @@
+{% extends "base.html" %}{% from "macros.html" import field, status_badge, priority_badge %}
+{% block title %}Ticket #{{ ticket.id }}{% endblock %}
+{% block content %}
+<a href="{{ url_for('admin.tickets') }}">&larr; All tickets</a>
+<div class="row g-4 mt-1">
+  <div class="col-lg-7">
+    <div class="panel p-4 mb-4">
+      <div class="d-flex flex-wrap justify-content-between gap-2">
+        <h1 class="h4 mb-0">#{{ ticket.id }} {{ ticket.title }}</h1>
+        <div>{{ priority_badge(ticket.priority) }} {{ status_badge(ticket.status) }}</div>
+      </div>
+      <p class="text-muted small mt-2">
+        {{ ticket.author.name }} ({{ ticket.author.student_id }}, {{ ticket.author.email }}) &middot; {{ ticket.category }}<br>
+        Submitted {{ ticket.created_at|dt }} &middot; Last updated {{ ticket.updated_at|dt }}
+      </p>
+      <p class="desc mb-0">{{ ticket.description }}</p>
+    </div>
+    <h2 class="h5">Responses</h2>
+    {% for r in ticket.responses %}
+      <div class="reply mb-3"><div class="small text-muted">{{ r.responder.name }} &middot; {{ r.created_at|dt }}</div>
+      <div class="desc">{{ r.message }}</div></div>
+    {% else %}<p class="text-muted">No responses yet.</p>{% endfor %}
+  </div>
+  <div class="col-lg-5">
+    <div class="panel p-4">
+      <h2 class="h5 mb-3">Reply and update status</h2>
+      <form method="post" novalidate>
+        {{ form.hidden_tag() }}
+        {{ field(form.status) }}
+        <div class="mb-3">{{ form.message.label(class="form-label") }}{{ form.message(class="form-control", rows=5) }}</div>
+        {{ form.submit(class="btn btn-teal") }}
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

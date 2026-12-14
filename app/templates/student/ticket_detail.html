@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% from "macros.html" import status_badge, priority_badge %}
+{% block title %}Ticket #{{ ticket.id }}{% endblock %}
+{% block content %}
+<a href="{{ url_for('student.my_tickets') }}">&larr; My tickets</a>
+<div class="panel p-4 mt-2 mb-4">
+  <div class="d-flex flex-wrap justify-content-between gap-2">
+    <h1 class="h4 mb-0">#{{ ticket.id }} {{ ticket.title }}</h1>
+    <div>{{ priority_badge(ticket.priority) }} {{ status_badge(ticket.status) }}</div>
+  </div>
+  <p class="text-muted small mt-2">{{ ticket.category }} &middot; Submitted {{ ticket.created_at|dt }} &middot; Last updated {{ ticket.updated_at|dt }}</p>
+  <p class="desc mb-0">{{ ticket.description }}</p>
+</div>
+<h2 class="h5">Administrator responses</h2>
+{% for r in ticket.responses %}
+  <div class="reply mb-3">
+    <div class="small text-muted">{{ r.responder.name }} &middot; {{ r.created_at|dt }}</div>
+    <div class="desc">{{ r.message }}</div>
+  </div>
+{% else %}
+  <p class="text-muted">No response yet. We will update this page when an administrator replies.</p>
+{% endfor %}
+{% endblock %}

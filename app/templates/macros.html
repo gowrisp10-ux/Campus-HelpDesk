@@ -1,0 +1,21 @@
+{% macro field(f) %}
+<div class="mb-3">
+  {{ f.label(class="form-label") }}
+  {% if f.errors %}{{ f(class="form-control is-invalid") if f.type not in ("SelectField",) else f(class="form-select is-invalid") }}
+  {% else %}{{ f(class="form-control") if f.type not in ("SelectField",) else f(class="form-select") }}{% endif %}
+  {% for e in f.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+</div>
+{% endmacro %}
+
+{% macro status_badge(s) %}<span class="badge text-bg-{{ status_class(s) }}">{{ s }}</span>{% endmacro %}
+{% macro priority_badge(p) %}<span class="badge text-bg-{{ priority_class(p) }}">{{ p }}</span>{% endmacro %}
+
+{% macro stat_cards(stats, total) %}
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md"><div class="panel stat"><div class="num">{{ total }}</div>Total</div></div>
+  <div class="col-6 col-md"><div class="panel stat s-open"><div class="num">{{ stats['Open'] }}</div>Open</div></div>
+  <div class="col-6 col-md"><div class="panel stat s-prog"><div class="num">{{ stats['In Progress'] }}</div>In progress</div></div>
+  <div class="col-6 col-md"><div class="panel stat s-res"><div class="num">{{ stats['Resolved'] }}</div>Resolved</div></div>
+  <div class="col-6 col-md"><div class="panel stat s-closed"><div class="num">{{ stats['Closed'] }}</div>Closed</div></div>
+</div>
+{% endmacro %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% from "macros.html" import status_badge, priority_badge %}
+{% block title %}All tickets{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">All tickets</h1>
+<form method="get" class="row g-2 mb-3">
+  <div class="col-md-3"><select name="status" class="form-select" aria-label="Status">
+    <option value="">All statuses</option>
+    {% for s in statuses %}<option value="{{ s }}" {{ 'selected' if s == sel_status }}>{{ s }}</option>{% endfor %}</select></div>
+  <div class="col-md-3"><select name="category" class="form-select" aria-label="Category">
+    <option value="">All categories</option>
+    {% for c in categories %}<option value="{{ c }}" {{ 'selected' if c == sel_category }}>{{ c }}</option>{% endfor %}</select></div>
+  <div class="col-md-3"><select name="priority" class="form-select" aria-label="Priority">
+    <option value="">All priorities</option>
+    {% for p in priorities %}<option value="{{ p }}" {{ 'selected' if p == sel_priority }}>{{ p }}</option>{% endfor %}</select></div>
+  <div class="col-md-3"><button class="btn btn-outline-dark w-100" type="submit">Apply filters</button></div>
+</form>
+<div class="panel">
+  {% if tickets %}
+  <div class="table-responsive"><table class="table table-hover mb-0">
+    <thead><tr><th>#</th><th>Title</th><th>Student</th><th>Category</th><th>Priority</th><th>Status</th><th>Submitted</th></tr></thead>
+    <tbody>
+    {% for t in tickets %}
+      <tr>
+        <td>{{ t.id }}</td>
+        <td><a href="{{ url_for('admin.ticket_detail', ticket_id=t.id) }}">{{ t.title }}</a></td>
+        <td>{{ t.author.name }}</td><td>{{ t.category }}</td>
+        <td>{{ priority_badge(t.priority) }}</td><td>{{ status_badge(t.status) }}</td><td>{{ t.created_at|dt }}</td>
+      </tr>
+    {% endfor %}
+    </tbody></table></div>
+  {% else %}<p class="p-4 mb-0 text-muted">No tickets match these filters.</p>{% endif %}
+</div>
+{% endblock %}
